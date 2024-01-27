@@ -114,6 +114,7 @@ class Test3
         server.Start();
 
         client = new TCPClient("127.0.0.1", 1337);
+        client.MessageReceived += OnClientMessageReceived;
         client.Start();
 
         byte[] data = Encoding.ASCII.GetBytes("Hello world");
@@ -127,6 +128,11 @@ class Test3
     }
 
     static void OnMessageReceived(byte[] message, TcpClient client)
+    {
+        Console.WriteLine("Message received " + BitConverter.ByteArrayToHexString(message));
+    }
+
+    static void OnClientMessageReceived(byte[] message)
     {
         Console.WriteLine("Message received " + BitConverter.ByteArrayToHexString(message));
     }
@@ -167,6 +173,7 @@ class Test4
         server.Start();
 
         client = new TCPClient<Data>("127.0.0.1", 1337);
+        client.MessageReceived += OnClientMessageReceived;
         client.Start();
 
         Data data = new Data();
@@ -181,6 +188,11 @@ class Test4
     }
 
     static void OnMessageReceived(Message<Data> message, TcpClient client)
+    {
+        Console.WriteLine("Message received " + message.Content.i);
+    }
+
+    static void OnClientMessageReceived(Message<Data> message)
     {
         Console.WriteLine("Message received " + message.Content.i);
     }
